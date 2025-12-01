@@ -1,8 +1,19 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:provider/provider.dart';
 import 'router/app_router.dart';
+import 'services/auth_service.dart';
 
-void main() {
-  runApp(const MyApp());
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await dotenv.load(fileName: ".env");
+
+  final authService = AuthService();
+  await authService.checkLoginStatus();
+
+  runApp(
+    ChangeNotifierProvider.value(value: authService, child: const MyApp()),
+  );
 }
 
 class MyApp extends StatelessWidget {
@@ -10,6 +21,9 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final authService = context.watch<AuthService>();
+    final appRouter = AppRouter(authService);
+
     return MaterialApp.router(
       title: 'Flutter Routes Demo',
       debugShowCheckedModeBanner: false,
@@ -23,7 +37,7 @@ class MyApp extends StatelessWidget {
           elevation: 4,
         ),
       ),
-      routerConfig: appRouter,
+      routerConfig: appRouter.router,
     );
   }
 }
