@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 class FormScreen extends StatefulWidget {
   const FormScreen({super.key});
@@ -38,7 +39,7 @@ class _FormScreenState extends State<FormScreen> {
             ElevatedButton(
               onPressed: () {
                 // Return the text to the previous screen
-                Navigator.pop(context, _controller.text);
+                context.pop(_controller.text);
               },
               child: const Text('Submit'),
             ),

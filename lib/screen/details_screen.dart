@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 class DetailsScreen extends StatelessWidget {
   const DetailsScreen({super.key});
@@ -27,7 +28,7 @@ class DetailsScreen extends StatelessWidget {
             const SizedBox(height: 40),
             ElevatedButton.icon(
               onPressed: () {
-                Navigator.pop(context);
+                context.pop();
               },
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.deepOrange,

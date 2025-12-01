@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'form_screen.dart';
+import 'package:go_router/go_router.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -34,10 +34,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ElevatedButton.icon(
               onPressed: () async {
                 // Push the FormScreen and wait for the result
-                final result = await Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => const FormScreen()),
-                );
+                final result = await context.push<String>('/settings/form');
 
                 // Update the state if data was returned
                 if (result != null) {
@@ -52,7 +49,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             const SizedBox(height: 20),
             ElevatedButton.icon(
               onPressed: () {
-                Navigator.pop(context);
+                context.pop();
               },
               icon: const Icon(Icons.arrow_back),
               label: const Text('Go Back'),

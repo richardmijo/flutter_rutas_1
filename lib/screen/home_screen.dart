@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -20,7 +21,7 @@ class HomeScreen extends StatelessWidget {
             const SizedBox(height: 40),
             ElevatedButton.icon(
               onPressed: () {
-                Navigator.pushNamed(context, 'details');
+                context.go('/details');
               },
               icon: const Icon(Icons.info),
               label: const Text('Go to Details'),
@@ -28,7 +29,7 @@ class HomeScreen extends StatelessWidget {
             const SizedBox(height: 20),
             ElevatedButton.icon(
               onPressed: () {
-                Navigator.pushNamed(context, 'settings');
+                context.go('/settings');
               },
               style: ElevatedButton.styleFrom(backgroundColor: Colors.teal),
               icon: const Icon(Icons.settings),

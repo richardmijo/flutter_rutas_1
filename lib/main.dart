@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'routes/app_routes.dart';
+import 'router/app_router.dart';
 
 void main() {
   runApp(const MyApp());
@@ -10,7 +10,7 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return MaterialApp.router(
       title: 'Flutter Routes Demo',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
@@ -23,8 +23,7 @@ class MyApp extends StatelessWidget {
           elevation: 4,
         ),
       ),
-      initialRoute: AppRoutes.home,
-      routes: AppRoutes.getRoutes(),
+      routerConfig: appRouter,
     );
   }
 }
